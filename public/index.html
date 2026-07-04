@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Higgsfield Bridge</title>
+    <style>
+      :root {
+        --bg: #0e0f13;
+        --panel: #181a21;
+        --panel-2: #1f222c;
+        --border: #2a2e3a;
+        --text: #e7e9ee;
+        --muted: #8b90a0;
+        --accent: #7c5cff;
+        --accent-2: #00d4a0;
+        --danger: #ff5c72;
+        --warn: #ffb020;
+        --radius: 12px;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      }
+      header {
+        position: sticky; top: 0; z-index: 10;
+        display: flex; align-items: center; gap: 14px;
+        padding: 14px 20px;
+        background: rgba(14,15,19,0.9); backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--border);
+      }
+      header h1 { font-size: 16px; margin: 0; font-weight: 650; letter-spacing: .2px; }
+      header .logo { width: 24px; height: 24px; border-radius: 7px;
+        background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+      .spacer { flex: 1; }
+      .badge {
+        font-size: 12px; font-weight: 650; padding: 4px 10px; border-radius: 20px;
+        background: var(--panel-2); border: 1px solid var(--border); color: var(--muted);
+      }
+      .badge.hot { background: rgba(124,92,255,0.16); color: #b7a6ff; border-color: transparent; }
+      .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--danger); display: inline-block; }
+      .dot.ok { background: var(--accent-2); }
+      .iconbtn { background: var(--panel-2); border: 1px solid var(--border); color: var(--muted);
+        border-radius: 8px; padding: 5px 9px; cursor: pointer; font-size: 13px; }
+      .iconbtn:hover { color: var(--text); }
+      main { max-width: 820px; margin: 0 auto; padding: 22px 20px 80px; }
+      .section-title { font-size: 12px; text-transform: uppercase; letter-spacing: .8px;
+        color: var(--muted); margin: 26px 0 12px; display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; }
+      .section-title .count { color: var(--text); background: var(--panel-2); border-radius: 20px; padding: 1px 8px; font-size: 11px; }
+      .empty { color: var(--muted); font-size: 13px; padding: 6px 2px; }
+
+      .card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
+        padding: 16px; margin-bottom: 14px; }
+      .card.attn { border-color: rgba(124,92,255,0.5); box-shadow: 0 0 0 1px rgba(124,92,255,0.2); }
+      .card-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+      .status { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px;
+        padding: 3px 9px; border-radius: 20px; }
+      .status.queued { background: rgba(255,176,32,0.16); color: var(--warn); }
+      .status.in_progress { background: rgba(0,212,160,0.16); color: var(--accent-2); }
+      .status.completed { background: rgba(124,92,255,0.16); color: #b7a6ff; }
+      .status.rejected { background: rgba(255,92,114,0.16); color: var(--danger); }
+      .status.cancelled { background: var(--panel-2); color: var(--muted); }
+      .meta { color: var(--muted); font-size: 12px; }
+      .card-head .spacer { flex: 1; }
+
+      .label { font-size: 11px; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); margin: 12px 0 5px; }
+      .prompt { background: var(--panel-2); border: 1px solid var(--border); border-radius: 9px;
+        padding: 11px 12px; white-space: pre-wrap; word-break: break-word; font-size: 13.5px; }
+      .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+      .chip { font-size: 12px; background: var(--panel-2); border: 1px solid var(--border);
+        border-radius: 7px; padding: 3px 9px; color: var(--muted); }
+      .chip b { color: var(--text); font-weight: 600; }
+      .btn { font-size: 12.5px; font-weight: 600; border-radius: 8px; padding: 6px 12px; cursor: pointer;
+        border: 1px solid var(--border); background: var(--panel-2); color: var(--text); }
+      .btn:hover { border-color: var(--muted); }
+      .btn.primary { background: var(--accent); border-color: transparent; color: #fff; }
+      .btn.primary:disabled { opacity: .45; cursor: not-allowed; }
+      .btn.ghost { background: transparent; }
+      .btn.danger { color: var(--danger); }
+      .btn.link { background: transparent; border-color: transparent; color: var(--accent-2); padding: 6px 4px; }
+      .copybtn { font-size: 11px; padding: 3px 9px; }
+
+      .refs { display: flex; gap: 8px; flex-wrap: wrap; }
+      .refs a, .refs .refbox { display: block; }
+      .thumb { width: 74px; height: 74px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); background: var(--panel-2); }
+      .refnote { font-size: 11px; color: var(--muted); max-width: 120px; }
+
+      .dropzone { border: 1.5px dashed var(--border); border-radius: 10px; padding: 16px; text-align: center;
+        color: var(--muted); font-size: 13px; cursor: pointer; transition: border-color .15s, background .15s; }
+      .dropzone:hover, .dropzone.drag { border-color: var(--accent); background: rgba(124,92,255,0.06); color: var(--text); }
+      .dropzone b { color: var(--text); }
+      .staged { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+      .staged .item { position: relative; }
+      .staged img { width: 84px; height: 84px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); }
+      .staged .x { position: absolute; top: -6px; right: -6px; width: 20px; height: 20px; border-radius: 50%;
+        background: var(--danger); color: #fff; border: none; cursor: pointer; font-size: 12px; line-height: 20px; padding: 0; }
+      textarea.note { width: 100%; background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px;
+        color: var(--text); padding: 8px; font: inherit; resize: vertical; min-height: 36px; margin-top: 8px; }
+      .actions { display: flex; gap: 8px; align-items: center; margin-top: 12px; flex-wrap: wrap; }
+      .divider { height: 1px; background: var(--border); margin: 14px 0; }
+      details.help { margin-bottom: 8px; color: var(--muted); font-size: 12.5px; }
+      details.help summary { cursor: pointer; color: var(--accent-2); }
+      details.help p, details.help li { line-height: 1.6; }
+      .result-imgs { display: flex; gap: 8px; flex-wrap: wrap; }
+      .result-imgs img { max-height: 130px; border-radius: 8px; border: 1px solid var(--border); }
+      .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+        background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 16px;
+        font-size: 13px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+      .toast.show { opacity: 1; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo"></div>
+      <h1>Higgsfield Bridge</h1>
+      <span class="badge hot" id="waiting" style="display:none">0 waiting</span>
+      <div class="spacer"></div>
+      <button class="iconbtn" id="muteBtn" title="Toggle sound">🔔</button>
+      <button class="iconbtn" id="notifyBtn" title="Enable desktop notifications">Enable alerts</button>
+      <span class="badge"><span class="dot" id="conn"></span> live</span>
+    </header>
+
+    <main>
+      <details class="help">
+        <summary>How this works</summary>
+        <p>An AI agent queued these image requests. For each one: <b>copy the prompt</b>, open Higgsfield,
+        generate the image by hand, then <b>paste / drag / upload</b> the finished image back here and click
+        <b>Mark complete</b>. The agent is polling and picks it up automatically. You can <b>Reject</b> a request
+        you can't fulfil (with a reason the agent sees) or <b>Dismiss</b> to cancel it.</p>
+      </details>
+
+      <div class="section-title" data-toggle="attn">▾ Needs you <span class="count" id="c-attn">0</span></div>
+      <div id="s-attn"></div>
+
+      <div class="section-title" data-toggle="done">▸ Done <span class="count" id="c-done">0</span></div>
+      <div id="s-done" style="display:none"></div>
+
+      <div class="section-title" data-toggle="other">▸ Rejected / cancelled <span class="count" id="c-other">0</span></div>
+      <div id="s-other" style="display:none"></div>
+    </main>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+      const HIGGSFIELD_URL = "https://higgsfield.ai/";
+      const MAX_DIM = 2048;
+      const jobs = new Map();          // id -> job
+      const staging = new Map();       // id -> [dataUrl]
+      const notes = new Map();         // id -> string
+      const openSections = { attn: true, done: false, other: false };
+      let muted = localStorage.getItem("hf_muted") === "1";
+      let activeJob = null;            // card the user last interacted with (paste target)
+      let focusNoteJob = null;         // restore textarea focus after re-render
+
+      // ── data ────────────────────────────────────────────────────────────────
+      async function loadJobs() {
+        const r = await fetch("/api/jobs");
+        const { jobs: list } = await r.json();
+        jobs.clear();
+        for (const j of list) jobs.set(j.id, j);
+        render();
+      }
+
+      function connect() {
+        const es = new EventSource("/events");
+        es.onopen = () => document.getElementById("conn").classList.add("ok");
+        es.onerror = () => document.getElementById("conn").classList.remove("ok");
+        es.onmessage = (e) => {
+          const { type, job } = JSON.parse(e.data);
+          const isNew = type === "created" && !jobs.has(job.id);
+          jobs.set(job.id, job);
+          render();
+          if (isNew && job.status === "queued") onNewJob(job);
+        };
+      }
+
+      // ── notifications ───────────────────────────────────────────────────────
+      function onNewJob(job) {
+        chime();
+        bumpTitle();
+        if ("Notification" in window && Notification.permission === "granted") {
+          const n = new Notification("New image request", { body: job.prompt.slice(0, 120), tag: job.id });
+          n.onclick = () => { window.focus(); location.hash = job.id; n.close(); };
+        }
+      }
+      let titleTimer = null;
+      function bumpTitle() {
+        const n = attnJobs().length;
+        document.title = n ? `(${n}) ● Higgsfield Bridge` : "Higgsfield Bridge";
+      }
+      function chime() {
+        if (muted) return;
+        try {
+          const ac = new (window.AudioContext || window.webkitAudioContext)();
+          const o = ac.createOscillator(), g = ac.createGain();
+          o.connect(g); g.connect(ac.destination);
+          o.type = "sine"; o.frequency.value = 880;
+          g.gain.setValueAtTime(0.0001, ac.currentTime);
+          g.gain.exponentialRampToValueAtTime(0.2, ac.currentTime + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + 0.35);
+          o.start(); o.stop(ac.currentTime + 0.36);
+        } catch {}
+      }
+
+      // ── rendering ───────────────────────────────────────────────────────────
+      const attnJobs = () => [...jobs.values()].filter((j) => j.status === "queued" || j.status === "in_progress")
+        .sort((a, b) => b.priority - a.priority);
+      const doneJobs = () => [...jobs.values()].filter((j) => j.status === "completed")
+        .sort((a, b) => (b.completed_at || "").localeCompare(a.completed_at || "")).slice(0, 20);
+      const otherJobs = () => [...jobs.values()].filter((j) => j.status === "rejected" || j.status === "cancelled")
+        .sort((a, b) => (b.updated_at || "").localeCompare(a.updated_at || "")).slice(0, 20);
+
+      function render() {
+        const a = attnJobs(), d = doneJobs(), o = otherJobs();
+        fill("s-attn", "c-attn", a, "Nothing waiting. Idle. 🎉");
+        fill("s-done", "c-done", d, "No completed images yet.");
+        fill("s-other", "c-other", o, "None.");
+        const w = document.getElementById("waiting");
+        w.style.display = a.length ? "" : "none";
+        w.textContent = `${a.length} waiting`;
+        bumpTitle();
+        if (focusNoteJob) {
+          const ta = document.querySelector(`#s-attn [data-note="${cssEsc(focusNoteJob)}"]`);
+          if (ta) { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }
+        }
+      }
+      function fill(secId, countId, list, emptyMsg) {
+        const sec = document.getElementById(secId);
+        document.getElementById(countId).textContent = list.length;
+        sec.innerHTML = "";
+        if (list.length === 0) { sec.innerHTML = `<div class="empty">${emptyMsg}</div>`; return; }
+        for (const j of list) sec.appendChild(card(j));
+      }
+
+      function card(j) {
+        const el = h("div", "card" + (j.status === "queued" ? " attn" : ""));
+        el.dataset.id = j.id;
+        el.id = j.id;
+        el.addEventListener("mousedown", () => { activeJob = j.id; });
+
+        // head
+        const head = h("div", "card-head");
+        head.append(
+          h("span", "status " + j.status, j.status.replace("_", " ")),
+          j.requested_by ? h("span", "meta", j.requested_by) : "",
+          h("span", "spacer"),
+          h("span", "meta", timeAgo(j.created_at)),
+        );
+        el.append(head);
+
+        if (j.supersedes_job_id) el.append(h("div", "meta", "↻ retry of " + j.supersedes_job_id));
+
+        // prompt + copy
+        el.append(labelRow("Prompt", copyBtn(j.prompt, "Copy prompt")));
+        el.append(h("div", "prompt", j.prompt));
+
+        if (j.style_hints) {
+          el.append(labelRow("Style hints", copyBtn(j.style_hints, "Copy")));
+          el.append(h("div", "prompt", j.style_hints));
+        }
+
+        // param chips
+        const chips = h("div", "row");
+        chips.style.marginTop = "10px";
+        if (j.aspect_ratio) chips.append(chip("Aspect", j.aspect_ratio));
+        if (j.num_variations > 1) chips.append(chip("Variations", String(j.num_variations)));
+        if (j.negative_prompt) chips.append(chip("Negative", j.negative_prompt));
+        if (j.notes) chips.append(chip("Notes", j.notes));
+        if (chips.children.length) el.append(chips);
+
+        // references
+        if (j.refs && j.refs.length) {
+          el.append(h("div", "label", "References"));
+          const refs = h("div", "refs");
+          j.refs.forEach((r) => {
+            if (r.display) {
+              const a = document.createElement("a");
+              a.href = r.display; a.target = "_blank";
+              const img = document.createElement("img");
+              img.className = "thumb"; img.src = r.display; img.alt = r.note || "reference";
+              a.append(img); refs.append(a);
+            } else {
+              refs.append(h("div", "refnote", r.note || "reference"));
+            }
+          });
+          el.append(refs);
+        }
+
+        // completed → show result images
+        if (j.status === "completed" && j.results && j.results.length) {
+          el.append(h("div", "label", "Result" + (j.results.length > 1 ? "s" : "")));
+          const box = h("div", "result-imgs");
+          j.results.forEach((r) => { const im = document.createElement("img"); im.src = r.url; box.append(im); });
+          el.append(box);
+          if (j.human_note) el.append(h("div", "meta", "note: " + j.human_note));
+          return el;
+        }
+        if (j.status === "rejected") { el.append(h("div", "meta", "reason: " + (j.reject_reason || "—"))); return el; }
+        if (j.status === "cancelled") return el;
+
+        // ── active job: return path + controls ──
+        el.append(h("div", "divider"));
+        const openRow = h("div", "row");
+        const open = h("a", "btn link", "Open Higgsfield ↗");
+        open.href = HIGGSFIELD_URL; open.target = "_blank";
+        openRow.append(open);
+        if (j.status === "queued") {
+          const claim = h("button", "btn ghost", "I'm on it");
+          claim.onclick = () => action(j.id, "claim");
+          const top = h("button", "btn ghost", "▲ Top");
+          top.onclick = () => action(j.id, "bump", { dir: "top" });
+          const bottom = h("button", "btn ghost", "▼ Bottom");
+          bottom.onclick = () => action(j.id, "bump", { dir: "bottom" });
+          openRow.append(claim, top, bottom);
+        }
+        el.append(openRow);
+
+        // dropzone
+        const dz = h("div", "dropzone", "");
+        dz.innerHTML = "<b>Paste</b>, drag &amp; drop, or click to add the finished image";
+        const fileInput = document.createElement("input");
+        fileInput.type = "file"; fileInput.accept = "image/*"; fileInput.multiple = true; fileInput.style.display = "none";
+        dz.onclick = () => { activeJob = j.id; fileInput.click(); };
+        fileInput.onchange = () => { stageFiles(j.id, fileInput.files); fileInput.value = ""; };
+        dz.addEventListener("dragover", (e) => { e.preventDefault(); dz.classList.add("drag"); });
+        dz.addEventListener("dragleave", () => dz.classList.remove("drag"));
+        dz.addEventListener("drop", (e) => {
+          e.preventDefault(); dz.classList.remove("drag"); activeJob = j.id;
+          stageFiles(j.id, e.dataTransfer.files);
+        });
+        el.append(dz, fileInput);
+
+        // staged previews
+        const st = staging.get(j.id) || [];
+        if (st.length) {
+          const sd = h("div", "staged");
+          st.forEach((durl, i) => {
+            const item = h("div", "item");
+            const img = document.createElement("img"); img.src = durl;
+            const x = h("button", "x", "×");
+            x.onclick = () => { const arr = staging.get(j.id) || []; arr.splice(i, 1); staging.set(j.id, arr); render(); };
+            item.append(img, x); sd.append(item);
+          });
+          el.append(sd);
+        }
+
+        // note
+        const note = document.createElement("textarea");
+        note.className = "note"; note.placeholder = "optional note to the agent (e.g. 'used the cinematic preset')";
+        note.dataset.note = j.id;
+        note.value = notes.get(j.id) || "";
+        note.oninput = () => { notes.set(j.id, note.value); focusNoteJob = j.id; };
+        note.onblur = () => { focusNoteJob = null; };
+        el.append(note);
+
+        // actions
+        const actions = h("div", "actions");
+        const complete = h("button", "btn primary", "");
+        complete.textContent = st.length ? `Mark complete (${st.length})` : "Mark complete";
+        complete.disabled = st.length === 0;
+        complete.onclick = () => submitComplete(j.id);
+        const reject = h("button", "btn danger", "Reject…");
+        reject.onclick = () => doReject(j.id);
+        const dismiss = h("button", "btn ghost", "Dismiss");
+        dismiss.onclick = () => { if (confirm("Cancel this request?")) action(j.id, "cancel"); };
+        actions.append(complete, reject, dismiss);
+        el.append(actions);
+        return el;
+      }
+
+      // ── image staging (normalize via canvas) ─────────────────────────────────
+      async function stageFiles(id, fileList) {
+        const files = [...(fileList || [])].filter((f) => f.type.startsWith("image/") || f.type === "");
+        if (!files.length) { toast("No image found in that."); return; }
+        for (const f of files) {
+          try {
+            const durl = await normalize(f);
+            const arr = staging.get(id) || []; arr.push(durl); staging.set(id, arr);
+          } catch { toast("Couldn't read that image (HEIC? try PNG/JPEG)."); }
+        }
+        render();
+      }
+      function normalize(fileOrBlob) {
+        return new Promise((resolve, reject) => {
+          const url = URL.createObjectURL(fileOrBlob);
+          const img = new Image();
+          img.onload = () => {
+            let { width: w, height: h } = img;
+            const scale = Math.min(1, MAX_DIM / Math.max(w, h));
+            w = Math.round(w * scale); h = Math.round(h * scale);
+            const c = document.createElement("canvas"); c.width = w; c.height = h;
+            c.getContext("2d").drawImage(img, 0, 0, w, h);
+            URL.revokeObjectURL(url);
+            const isJpeg = /jpe?g/i.test(fileOrBlob.type);
+            resolve(c.toDataURL(isJpeg ? "image/jpeg" : "image/png", 0.92));
+          };
+          img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("decode failed")); };
+          img.src = url;
+        });
+      }
+
+      // ── actions ───────────────────────────────────────────────────────────
+      async function action(id, act, body) {
+        const r = await fetch(`/api/jobs/${encodeURIComponent(id)}/${act}`, {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: body ? JSON.stringify(body) : undefined,
+        });
+        if (r.status === 409) { const j = await r.json(); toast(j.error || "conflict"); }
+        else if (!r.ok) { toast("Action failed."); }
+      }
+      async function submitComplete(id) {
+        const images = staging.get(id) || [];
+        if (!images.length) return;
+        const r = await fetch(`/api/jobs/${encodeURIComponent(id)}/complete`, {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ note: notes.get(id) || "", images }),
+        });
+        if (r.ok) { staging.delete(id); notes.delete(id); toast("Sent to agent ✓"); }
+        else if (r.status === 409) { const j = await r.json(); toast(j.error || "job already closed"); staging.delete(id); }
+        else { toast("Upload failed."); }
+      }
+      function doReject(id) {
+        const reason = prompt("Why are you rejecting this? (the agent will see it)");
+        if (reason === null) return;
+        action(id, "reject", { reason });
+      }
+
+      // ── helpers ─────────────────────────────────────────────────────────────
+      function h(tag, cls, text) {
+        const e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (text != null) e.textContent = text;
+        return e;
+      }
+      function labelRow(text, right) {
+        const row = h("div", "row"); row.style.justifyContent = "space-between";
+        row.append(h("div", "label", text), right); return row;
+      }
+      function chip(k, v) { const c = h("span", "chip"); c.innerHTML = `<b>${esc(k)}:</b> ${esc(v)}`; return c; }
+      function copyBtn(text, label) {
+        const b = h("button", "btn ghost copybtn", label);
+        b.onclick = async (e) => {
+          e.stopPropagation();
+          try { await navigator.clipboard.writeText(text); b.textContent = "Copied ✓";
+            setTimeout(() => (b.textContent = label), 1200); } catch { toast("Copy failed"); }
+        };
+        return b;
+      }
+      function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+      function cssEsc(s) { return String(s).replace(/["\\]/g, "\\$&"); }
+      function timeAgo(iso) {
+        const s = Math.floor((Date.now() - new Date(iso).getTime()) / 1000);
+        if (s < 60) return s + "s ago";
+        if (s < 3600) return Math.floor(s / 60) + "m ago";
+        if (s < 86400) return Math.floor(s / 3600) + "h ago";
+        return Math.floor(s / 86400) + "d ago";
+      }
+      let toastTimer = null;
+      function toast(msg) {
+        const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show");
+        clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+      }
+
+      // ── global paste → active card ────────────────────────────────────────────
+      document.addEventListener("paste", (e) => {
+        const items = [...(e.clipboardData?.items || [])];
+        const imgItem = items.find((it) => it.type.startsWith("image/"));
+        if (!imgItem) return;
+        const target = activeJob && jobs.get(activeJob) &&
+          ["queued", "in_progress"].includes(jobs.get(activeJob).status)
+          ? activeJob
+          : attnJobs()[0]?.id;
+        if (!target) { toast("Click a request first, then paste."); return; }
+        const blob = imgItem.getAsFile();
+        if (blob) { e.preventDefault(); stageFiles(target, [blob]); toast("Image pasted."); }
+      });
+
+      // ── section toggles + header buttons ──────────────────────────────────────
+      document.querySelectorAll(".section-title").forEach((t) => {
+        t.addEventListener("click", () => {
+          const key = t.dataset.toggle; openSections[key] = !openSections[key];
+          const sec = document.getElementById("s-" + key);
+          sec.style.display = openSections[key] ? "" : "none";
+          t.firstChild.textContent = (openSections[key] ? "▾ " : "▸ ") +
+            t.textContent.replace(/^[▾▸]\s*/, "").replace(/\s*\d+$/, "").trim() + " ";
+        });
+      });
+      const muteBtn = document.getElementById("muteBtn");
+      const syncMute = () => (muteBtn.textContent = muted ? "🔕" : "🔔");
+      syncMute();
+      muteBtn.onclick = () => { muted = !muted; localStorage.setItem("hf_muted", muted ? "1" : "0"); syncMute(); };
+      const notifyBtn = document.getElementById("notifyBtn");
+      function syncNotify() {
+        if (!("Notification" in window)) { notifyBtn.style.display = "none"; return; }
+        if (Notification.permission === "granted") { notifyBtn.textContent = "Alerts on"; notifyBtn.disabled = true; }
+      }
+      notifyBtn.onclick = async () => { if ("Notification" in window) { await Notification.requestPermission(); syncNotify(); } };
+      syncNotify();
+
+      window.addEventListener("hashchange", () => {
+        const el = document.getElementById(location.hash.slice(1));
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+
+      loadJobs().then(() => {
+        if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView({ block: "center" }); }
+      });
+      connect();
+    </script>
+  </body>
+</html>

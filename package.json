@@ -1,0 +1,54 @@
+{
+  "name": "higgsfield-bridge",
+  "version": "0.1.0",
+  "description": "Local human-in-the-loop MCP bridge: queues image-generation requests for a human to fulfill by hand in Higgsfield's web UI, then returns the result to the calling agent.",
+  "type": "module",
+  "license": "MIT",
+  "author": "pradeexsu <pradeexsu@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pradeexsu/higgsfield-bridge.git"
+  },
+  "homepage": "https://github.com/pradeexsu/higgsfield-bridge#readme",
+  "bugs": {
+    "url": "https://github.com/pradeexsu/higgsfield-bridge/issues"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "higgsfield",
+    "image-generation",
+    "human-in-the-loop",
+    "claude",
+    "ai-agents"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "higgsfield-bridge": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "public",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "start": "node dist/index.js",
+    "preview": "HFBRIDGE_PORT=7401 HFBRIDGE_DATA_DIR=.preview-data node dist/index.js",
+    "dev": "tsup --watch --onSuccess \"node dist/index.js\"",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2"
+  }
+}
