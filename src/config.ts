@@ -7,11 +7,11 @@ export const config = {
   /** Loopback host — the security boundary for this single-user local tool. */
   host: "127.0.0.1",
   /** Fixed port so the MCP client config and the human's bookmark stay stable. */
-  port: Number(process.env.HFBRIDGE_PORT ?? 7391),
+  port: Number(process.env.EASEL_PORT ?? 7391),
   /** Where the SQLite db + result/reference images live. Always absolute, so
    * the /files traversal guard and the MCP result `path` are reliable even if
-   * HFBRIDGE_DATA_DIR is set to a relative path. */
-  dataDir: path.resolve(process.env.HFBRIDGE_DATA_DIR ?? path.join(HOME, ".higgsfield-bridge")),
+   * EASEL_DATA_DIR is set to a relative path. */
+  dataDir: path.resolve(process.env.EASEL_DATA_DIR ?? path.join(HOME, ".easel")),
   /**
    * Result images at or under this size are delivered inline (as MCP image
    * content blocks / opt-in base64). Larger results are delivered by file path

@@ -1,4 +1,4 @@
-# Higgsfield Bridge
+# Easel
 
 ![license: MIT](https://img.shields.io/badge/license-MIT-blue) ![node >= 22](https://img.shields.io/badge/node-%3E%3D22-brightgreen) ![MCP](https://img.shields.io/badge/MCP-Streamable%20HTTP-7c5cff)
 
@@ -43,7 +43,7 @@ stay non-blocking and poll.
 ## Install & build
 
 ```bash
-cd ~/higgsfield-bridge
+cd ~/easel
 npm install
 npm run build
 ```
@@ -70,7 +70,7 @@ Add to your client's MCP config (e.g. `.mcp.json` for Claude Code):
 ```jsonc
 {
   "mcpServers": {
-    "higgsfield-bridge": { "type": "http", "url": "http://127.0.0.1:7391/mcp" }
+    "easel": { "type": "http", "url": "http://127.0.0.1:7391/mcp" }
   }
 }
 ```
@@ -88,8 +88,8 @@ Add to your client's MCP config (e.g. `.mcp.json` for Claude Code):
 
 | Var | Default | Meaning |
 |-----|---------|---------|
-| `HFBRIDGE_PORT` | `7391` | Port for both the dashboard and the MCP endpoint. On conflict the daemon exits (0 if it's already this bridge, 1 if a foreign process). |
-| `HFBRIDGE_DATA_DIR` | `~/.higgsfield-bridge` | Where `bridge.db` and `files/` (reference + result images) live. |
+| `EASEL_PORT` | `7391` | Port for both the dashboard and the MCP endpoint. On conflict the daemon exits (0 if it's already this bridge, 1 if a foreign process). |
+| `EASEL_DATA_DIR` | `~/.easel` | Where `bridge.db` and `files/` (reference + result images) live. |
 
 ## Design notes
 
@@ -119,7 +119,7 @@ how to report issues.
 - `npm run typecheck` — `tsc --noEmit` (strict).
 - `npm start` — run the built daemon.
 
-The `scripts/` folder has two helpers (start the daemon first; both honor `HFBRIDGE_PORT`):
+The `scripts/` folder has two helpers (start the daemon first; both honor `EASEL_PORT`):
 
 - `node scripts/smoke.mjs` — end-to-end MCP round-trip + security-guard test.
 - `node scripts/seed.mjs` — populate the dashboard with a few sample jobs to eyeball the UI.

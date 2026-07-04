@@ -10,7 +10,7 @@ function truncate(s: string, n = 120): string {
 // AppleScript that reads its text from arguments (`on run argv`) rather than
 // string interpolation — so no prompt content can ever be interpreted as code.
 const OSA_SCRIPT =
-  'on run {t, s}\n  display notification t with title "Higgsfield bridge" subtitle s sound name "Glass"\nend run';
+  'on run {t, s}\n  display notification t with title "Easel" subtitle s sound name "Glass"\nend run';
 
 /**
  * Nudge the human out-of-browser when a new job lands — the whole bottleneck is

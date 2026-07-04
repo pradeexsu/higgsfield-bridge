@@ -29,7 +29,7 @@ export async function handleWeb(req: IncomingMessage, res: ServerResponse): Prom
   try {
     if (method === "GET" && p === "/") return serveIndex(res);
     if (method === "GET" && p === "/api/health") {
-      return sendJson(res, 200, { name: "higgsfield-bridge", version: config.version, port: config.port });
+      return sendJson(res, 200, { name: "easel", version: config.version, port: config.port });
     }
     if (method === "GET" && p === "/events") return addSseClient(res);
     if (method === "GET" && p === "/api/jobs") return listJobs(url, res);

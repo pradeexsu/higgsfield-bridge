@@ -103,19 +103,19 @@ server.on("error", (err: NodeJS.ErrnoException) => {
         r.on("end", () => {
           try {
             const j = JSON.parse(Buffer.concat(chunks).toString());
-            if (j?.name === "higgsfield-bridge") {
-              console.log(`✓ higgsfield-bridge already running at http://${config.host}:${config.port}/`);
+            if (j?.name === "easel") {
+              console.log(`✓ easel already running at http://${config.host}:${config.port}/`);
               process.exit(0);
             }
           } catch {
             /* fall through */
           }
-          console.error(`✗ port ${config.port} is in use by another process. Set HFBRIDGE_PORT to a free port.`);
+          console.error(`✗ port ${config.port} is in use by another process. Set EASEL_PORT to a free port.`);
           process.exit(1);
         });
       },
     ).on("error", () => {
-      console.error(`✗ port ${config.port} is in use but not responding. Set HFBRIDGE_PORT to a free port.`);
+      console.error(`✗ port ${config.port} is in use but not responding. Set EASEL_PORT to a free port.`);
       process.exit(1);
     });
     return;
@@ -127,7 +127,7 @@ server.on("error", (err: NodeJS.ErrnoException) => {
 function main(): void {
   store.init();
   server.listen(config.port, config.host, () => {
-    console.log(`\nHiggsfield bridge running`);
+    console.log(`\nEasel running`);
     console.log(`  Dashboard:   http://${config.host}:${config.port}/`);
     console.log(`  MCP (http):  http://${config.host}:${config.port}/mcp`);
     console.log(`  Data dir:    ${config.dataDir}\n`);

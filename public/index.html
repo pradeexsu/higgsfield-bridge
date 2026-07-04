@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Higgsfield Bridge</title>
+    <title>Easel</title>
     <style>
       :root {
         --bg: #0e0f13;
@@ -115,7 +115,7 @@
   <body>
     <header>
       <div class="logo"></div>
-      <h1>Higgsfield Bridge</h1>
+      <h1>Easel</h1>
       <span class="badge hot" id="waiting" style="display:none">0 waiting</span>
       <div class="spacer"></div>
       <button class="iconbtn" id="muteBtn" title="Toggle sound">🔔</button>
@@ -189,7 +189,7 @@
       let titleTimer = null;
       function bumpTitle() {
         const n = attnJobs().length;
-        document.title = n ? `(${n}) ● Higgsfield Bridge` : "Higgsfield Bridge";
+        document.title = n ? `(${n}) ● Easel` : "Easel";
       }
       function chime() {
         if (muted) return;

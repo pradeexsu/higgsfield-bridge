@@ -48,7 +48,7 @@ const DESC_LIST =
 
 export function createMcpServer(): McpServer {
   const server = new McpServer(
-    { name: "higgsfield-bridge", version: config.version },
+    { name: "easel", version: config.version },
     { capabilities: { tools: {} } },
   );
 

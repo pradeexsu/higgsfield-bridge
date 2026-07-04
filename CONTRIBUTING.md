@@ -6,8 +6,8 @@ simple and dependency-light.
 ## Setup
 
 ```bash
-git clone https://github.com/pradeexsu/higgsfield-bridge.git
-cd higgsfield-bridge
+git clone https://github.com/pradeexsu/easel.git
+cd easel
 npm install
 npm run build
 ```
@@ -20,7 +20,7 @@ Requires **Node.js ≥ 22** (for the built-in `node:sqlite`).
 - `npm run typecheck` — `tsc --noEmit` (strict).
 - `npm start` — run the built daemon.
 - `node scripts/smoke.mjs` — end-to-end MCP round-trip test (start the daemon first;
-  set `HFBRIDGE_PORT` to match). Please keep this green.
+  set `EASEL_PORT` to match). Please keep this green.
 - `node scripts/seed.mjs` — populate the dashboard with sample jobs to eyeball the UI.
 
 ## Guidelines

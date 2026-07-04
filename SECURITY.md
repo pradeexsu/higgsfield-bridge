@@ -2,7 +2,7 @@
 
 ## Threat model
 
-`higgsfield-bridge` is a **local, single-user developer tool**. It binds only to
+`easel` is a **local, single-user developer tool**. It binds only to
 `127.0.0.1` and additionally validates the `Host` header, so it is not reachable
 from other machines by default. The trust boundary is your own machine: the MCP
 client (your AI agent) and the human at the dashboard are both assumed to be you.

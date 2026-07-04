@@ -12,7 +12,7 @@ try {
   ({ DatabaseSync } = nodeRequire(["node", "sqlite"].join(":")) as typeof import("node:sqlite"));
 } catch {
   console.error(
-    `\nhiggsfield-bridge needs Node >= 22 for the built-in node:sqlite module.\n` +
+    `\neasel needs Node >= 22 for the built-in node:sqlite module.\n` +
       `You are running ${process.version}. Please run it with Node 22+ (24+ recommended).\n`,
   );
   process.exit(1);

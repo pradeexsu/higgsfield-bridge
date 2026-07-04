@@ -1,9 +1,9 @@
 // Populate the dashboard with a few sample jobs so you can see the UI.
-// Usage: start the daemon, then `node scripts/seed.mjs` (respects HFBRIDGE_PORT).
+// Usage: start the daemon, then `node scripts/seed.mjs` (respects EASEL_PORT).
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 
-const PORT = process.env.HFBRIDGE_PORT ?? "7391";
+const PORT = process.env.EASEL_PORT ?? "7391";
 const BASE = `http://127.0.0.1:${PORT}`;
 // A tiny valid 1x1 PNG, used to stand in for a "finished" image.
 const PNG_B64 =

@@ -1,5 +1,5 @@
 {
-  "name": "higgsfield-bridge",
+  "name": "easel",
   "version": "0.1.0",
   "description": "Local human-in-the-loop MCP bridge: queues image-generation requests for a human to fulfill by hand in Higgsfield's web UI, then returns the result to the calling agent.",
   "type": "module",
@@ -7,11 +7,11 @@
   "author": "pradeexsu <pradeexsu@gmail.com>",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/pradeexsu/higgsfield-bridge.git"
+    "url": "git+https://github.com/pradeexsu/easel.git"
   },
-  "homepage": "https://github.com/pradeexsu/higgsfield-bridge#readme",
+  "homepage": "https://github.com/pradeexsu/easel#readme",
   "bugs": {
-    "url": "https://github.com/pradeexsu/higgsfield-bridge/issues"
+    "url": "https://github.com/pradeexsu/easel/issues"
   },
   "keywords": [
     "mcp",
@@ -26,7 +26,7 @@
     "node": ">=22"
   },
   "bin": {
-    "higgsfield-bridge": "dist/index.js"
+    "easel": "dist/index.js"
   },
   "files": [
     "dist",
@@ -38,7 +38,7 @@
   "scripts": {
     "build": "tsup",
     "start": "node dist/index.js",
-    "preview": "HFBRIDGE_PORT=7401 HFBRIDGE_DATA_DIR=.preview-data node dist/index.js",
+    "preview": "EASEL_PORT=7401 EASEL_DATA_DIR=.preview-data node dist/index.js",
     "dev": "tsup --watch --onSuccess \"node dist/index.js\"",
     "typecheck": "tsc --noEmit"
   },

@@ -4,7 +4,7 @@
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 
-const PORT = process.env.HFBRIDGE_PORT ?? "7399";
+const PORT = process.env.EASEL_PORT ?? "7399";
 const BASE = `http://127.0.0.1:${PORT}`;
 // 1x1 red PNG
 const PNG_B64 =
